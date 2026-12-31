@@ -1,0 +1,13 @@
+# Laat quinovia.nl elke tien minuten kijken of er een herinnering verstuurd moet worden. Bevat geen gegevens of sleutels.
+name: Seintje
+on:
+  schedule:
+    - cron: "3,13,23,33,43,53 4-21 * * *"
+  workflow_dispatch:
+permissions: {}
+jobs:
+  seintje:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: curl -fsS --retry 2 --max-time 30 -o /dev/null -X POST https://quinovia.nl/api/dag-seintje
